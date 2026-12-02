@@ -23,6 +23,16 @@
 	--paragraph-space: var(--size-md);
 }
 
+
+img {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	opacity: 0.2;
+	inline-size: 100vw;
+	block-size: 100vh;
+	object-fit: fill;
+}
 html {
 	font-family: var(--font-body);
 	background-color: var(--forest);
