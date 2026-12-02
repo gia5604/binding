@@ -118,7 +118,7 @@ h2 {
 	padding-block: var(--size-md);
 	padding-inline: var(--panel-padding);
 	font-size: var(--text-size);
-	line-height: 1.8;
+	line-height: 1.75;
 }
 
 p {
