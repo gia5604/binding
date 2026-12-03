@@ -3,13 +3,13 @@
 
 :root {
 	/* Penguin book cover colours */
-	--blue: #132E4A;
-	--green: #174429;
-	--red: #600000;
+	--red: #132E4A;
+	--dark-red: #174429;
+	--light-red: #600000;
 	--cream: #FFFFFF;
 	--ink: #FFFFFF;
 	--black: #000000;
-	--brown: #311604;
+	--orange: #311604;
 	--shelf: #FFFFFF;
 	--edge: #000000;
 
@@ -38,7 +38,7 @@
 html {
 	font-family: var(--font-body);
 	/*mono font used*/
-	background-color: var(--brown);
+	background-color: var(--orange);
 	color: var(--ink);
 }
 
@@ -200,17 +200,17 @@ main .cover {
 }
 
 .cover nav ul {
-	/*style for the unordeblue list inside the navigation inside the book cover*/
+	/*style for the unordered list inside the navigation inside the book cover*/
 	display: flex;
-	/*flexbox for the unordeblue list inside the navigation inside the book cover*/
+	/*flexbox for the unordered list inside the navigation inside the book cover*/
 	flex-direction: column;
 	/*arrange the list items in a column inside the navigation inside the book cover*/
 	gap: 0.3rem;
 	/*gap between the list items inside the navigation inside the book cover*/
 	padding-inline: 0;
-	/*horizontal padding of the unordeblue list inside the navigation inside the book cover*/
+	/*horizontal padding of the unordered list inside the navigation inside the book cover*/
 	padding-block-start: var(--size-xsm);
-	/*top padding of the unordeblue list inside the navigation inside the book cover*/
+	/*top padding of the unordered list inside the navigation inside the book cover*/
 }
 
 .cover nav li a {
@@ -251,7 +251,7 @@ main .cover {
 
 .cover nav li:nth-child(1) a {
 	/*style for the first link inside the navigation inside the book cover*/
-	background-color: var(--green);
+	background-color: var(--dark-red);
 	/*background color of the first link inside the navigation inside the book cover*/
 	color: var(--cream);
 	/*text color of the first link inside the navigation inside the book cover*/
@@ -261,7 +261,7 @@ main .cover {
 
 .cover nav li:nth-child(2) a {
 	/*style for the second link inside the navigation inside the book cover*/
-	background-color: var(--blue);
+	background-color: var(--red);
 	/*background color of the second link inside the navigation inside the book cover*/
 	color: var(--cream);
 	/*text color of the second link inside the navigation inside the book cover*/
@@ -271,7 +271,7 @@ main .cover {
 
 .cover nav li:nth-child(3) a {
 	/*style for the third link inside the navigation inside the book cover*/
-	background-color: var(--red);
+	background-color: var(--light-red);
 	/*background color of the third link inside the navigation inside the book cover*/
 	color: var(--ink);
 	/*text color of the third link inside the navigation inside the book cover*/
@@ -356,7 +356,7 @@ main .cover {
 /* Link interaction */
 
 .cover nav a:hover {
-	/*style for the navigation links inside the book cover when hoveblue*/
+	/*style for the navigation links inside the book cover when hovered*/
 	text-decoration: underline;
 }
 
@@ -674,19 +674,19 @@ body>footer {
 @media (prefers-contrast: no-preference) {
 
 	:root {
-		--blue: #264D77;
-		--green: #398354;
-		--red: #881414;
+		--red: #264D77;
+		--dark-red: #398354;
+		--light-red: #881414;
 		--cream: #FFF8E8;
 		--ink: #FFFFFF;
 		--black: #000000;
-		--brown: #311604;
+		--orange: #311604;
 		--shelf: #D4C9B5;
 		--edge: #4B4741;
 	}
 }
 
-/* Accessibility - blueuced motion */
+/* Accessibility - Reduced motion */
 
 /* Hide decorative animation by default */
 
@@ -700,9 +700,9 @@ body>img,
 	/*hide the img element by default*/
 }
 
-/* Show animation when blueuced motion is not enabled */
+/* Show animation when reduced motion is not enabled */
 
-@media (prefers-blueuced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
 
 	body>img,
 	/*style for the img element within the body element*/
@@ -711,6 +711,6 @@ body>img,
 	.article-cover img {
 		/*style for the img element within the article cover element*/
 		visibility: visible;
-		/*show the img element when blueuced motion is not enabled*/
+		/*show the img element when reduced motion is not enabled*/
 	}
 }
