@@ -162,7 +162,7 @@ color: var(--forest); /*sets the text color for the anchor elements*/
 text-decoration: underline; /*adds an underline to the anchor elements*/
 }
 
-a:focus-visible { /*styles for the anchor elements when focused*/
+a:focus-visible { /*when tab is used the color changes for the anchor elements*/
 background-color: var(--forest); /*sets the background color for the anchor elements when focused*/
 color: var(--cream); /*sets the text color for the anchor elements when focused*/
 }
