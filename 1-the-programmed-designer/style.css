@@ -300,3 +300,47 @@ a:focus-visible {
 		/*sets the initial size of the text section on larger screens*/
 	}
 }
+
+/* Accessibility - Contrast */
+
+/* Use original colours when increased contrast is not enabled */
+
+@media (prefers-contrast: no-preference) {
+
+	:root {
+		--green: #398354;
+		--cream: #FFF8EC;
+		--forest: #28543B;
+		--ink: #000000;
+
+	}
+}
+
+/* Accessibility - Reduced motion */
+
+/* Hide decorative animation by default */
+
+body>img,
+/*style for the img element within the body element*/
+.cover nav a img,
+/*style for the img element within the cover nav a element*/
+.article-cover img {
+	/*style for the img element within the article cover element*/
+	visibility: hidden;
+	/*hide the img element by default*/
+}
+
+/* Show animation when reduced motion is not enabled */
+
+@media (prefers-reduced-motion: no-preference) {
+
+	body>img,
+	/*style for the img element within the body element*/
+	.cover nav a img,
+	/*style for the img element within the cover nav a element*/
+	.article-cover img {
+		/*style for the img element within the article cover element*/
+		visibility: visible;
+		/*show the img element when reduced motion is not enabled*/
+	}
+}
