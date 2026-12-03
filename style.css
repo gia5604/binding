@@ -1,205 +1,527 @@
+@import url('https://fonts.googleapis.com/css2?family=Rubik+Lines&display=swap');
 
 :root {
-/* Penguin book cover colours */
---red: #264D77;
---dark-red: #398354;
---light-red: #881414;
---cream: #FFF8E8;
---ink: #ffffff;
---black: #000000;
---orange: #FF6900;
+	/* Penguin book cover colours */
+	--red: #132E4A;
+	--dark-red: #174429;
+	--light-red: #600000;
+	--cream: #FFFFFF;
+	--ink: #FFFFFF;
+	--black: #000000;
+	--orange: #311604;
+	--shelf: #FFFFFF;
+	--edge: #000000;
 
-/* Fonts */
---font-body: 'Space Mono', monospace;
---font-display: 'Archivo Black', sans-serif;
+	/* Fonts */
 
-/* Sizes */
---size-xlg: 4rem;
---size-lg: 3rem;
---size-md: 2rem;
---size-xsm: 1rem;
+	--font-body: 'Space Mono', monospace;
+	--font-display: 'Archivo Black', sans-serif;
+	--font-binding: 'Rubik Lines', sans-serif;
 
---title-size: clamp(var(--size-lg), 12vw, 8rem);
---heading-size: calc(var(--size-xsm) * 1.5);
---text-size: var(--size-xsm);
---panel-padding: calc(var(--size-xsm) * 1.5);
+	/* Sizes */
+	--size-xlg: 4rem;
+	--size-lg: 3rem;
+	--size-md: 2rem;
+	--size-xsm: 1rem;
+
+	/* Makes title header change depending on the screen size */
+	--title-size: clamp(var(--size-lg), 15vw, 14rem);
+	/* Makes the headings 1.5 times the small size */
+	--heading-size: calc(var(--size-xsm) * 1.5);
+	--text-size: var(--size-xsm);
+	--panel-padding: calc(var(--size-xsm) * 1.5);
 }
 
 /* Whole page */
-img {
-position: fixed;
-inset: 0;
-z-index: -1;
-opacity: 0.2;
-inline-size: 100vw;
-block-size: 100vh;
-object-fit: fill;
-}
+
 html {
-font-family: var(--font-body);
-background-color: var(--orange);
-color: var(--ink);
+	font-family: var(--font-body); /*mono font used*/
+	background-color: var(--orange);
+	color: var(--ink);
 }
 
 html body {
-display: flex;
-flex-direction: column;
-max-inline-size: 80rem;
-margin-inline: auto;
-background-color: var(--black);
+	display: flex; /*flexbox so the body can be arranged in a column*/
+	flex-direction: column; /*arrange the body in a column*/
+	max-inline-size: 80rem; /*limit the maximum width of the body*/
+	margin-inline: auto; /*center the body horizontally*/
+	margin-block: 0; /*remove vertical margins*/
+	background-color: var(--black);
 }
 
 /* Top of the book cover */
 
 body > header {
-display: flex;
-flex-direction: column;
-gap: var(--size-xsm);
-background-color: var(--black);
-color: var(--cream);
-padding-block: var(--size-md);
-padding-inline: var(--panel-padding);
-font-size: calc(var(--size-xsm) * 0.8);
+	display: flex; /*flexbox so the header can be arranged in a column*/
+	flex-direction: column; /*arrange the header in a column*/
+	gap: var(--size-xsm); /*space between the header elements*/
+	background-color: var(--black); /*background color of the header*/
+	color: var(--cream); /*text color of the header*/
+	padding-block: var(--size-md); /*vertical padding of the header*/
+	padding-inline: var(--panel-padding); /*horizontal padding of the header*/
+	font-size: calc(var(--size-xsm) * 0.8); /*font size of the header*/
 }
 
 /* Main book cover */
 
 body > main {
-display: flex;
-flex-direction: column;
-background-color: var(--black);
-padding-inline: var(--size-xsm);
+	display: flex; /*flexbox so the main content can be arranged in a column*/
+	flex-direction: column; /*arrange the main content in a column*/
+	background-color: var(--black); /*background color of the main content*/
+	padding-inline: var(--size-xsm); /*horizontal padding of the main content*/
+	display: flex; /*flexbox so the main content can be arranged in a column*/
+	flex-direction: column; /*arrange the main content in a column*/
+	background-color: var(--black); /*background color of the main content*/
+	padding-inline: var(--size-xsm); /*horizontal padding of the main content*/
 }
 
-main .cover {
-display: flex;
-flex-direction: column;
-align-items: center;
-gap: var(--size-lg);
-background-color: var(--cream);
-padding-block: calc(var(--size-xlg) * 2);
-padding-inline: var(--panel-padding);
+main .cover { /*style for the book cover*/
+	display: flex; /*flexbox so the book cover can be arranged in a column*/
+	flex-direction: column; /*arrange the book cover in a column*/
+	align-items: center; /*center the book cover horizontally*/
+	background-color: var(--black); /*background color of the book cover*/
+	border-inline: 0.25rem solid var(--edge); /*border on the sides of the book cover*/
 }
 
 /* Book title */
 
-.cover h1 {
-font-family: var(--font-display);
-font-size: var(--title-size);
-font-weight: 700;
-line-height: 1.1;
-text-transform: uppercase;
-text-align: center;
-color: var(--black);
+.cover h1 { /*style for the book title*/
+	font-family: var(--font-binding); /*font family of the book title*/
+	font-size: var(--title-size); /*font size of the book title*/
+	font-weight: 550; /*font weight of the book title*/
+	line-height: 0.9; /*line height of the book title*/
+	text-transform: uppercase; /*transform the book title to uppercase*/
+	text-align: center; /*center the book title*/
+	color: var(--black); /*text color of the book title*/
+	background-color: var(--cream); /*background color of the book title*/
+	inline-size: 100%; /*full width of the book title*/
+	padding-block: 0.25rem; /*vertical padding of the book title*/
+	margin-block: 0; /*remove vertical margins of the book title*/
+}
+
+.title-panel { /*style for the title panel*/
+	background-color: var(--cream); /*background color of the title panel*/
+	color: var(--black); /*text color of the title panel*/
+	inline-size: 100%; /*full width of the title panel*/
+	text-align: center; /*center the title panel*/
+	border-block-end: 0.9rem solid var(--black); /*bottom border of the title panel*/
+}
+
+.title-panel p { /*style for the paragraph inside the title panel*/
+	font-size: calc(var(--size-xsm) * 0.7); /*font size of the paragraph inside the title panel*/
+	padding-block-start: 0.5rem; /*top padding of the paragraph inside the title panel*/
 }
 
 /* Contents */
 
-.cover nav {
-display: flex;
-flex-direction: column;
-gap: var(--size-md);
-inline-size: 100%;
-max-inline-size: 55rem;
+.cover nav { /*style for the navigation inside the book cover*/
+	display: flex; /*flexbox so the navigation inside the book cover can be arranged in a column*/
+	flex-direction: column; /*arrange the navigation inside the book cover in a column*/
+	gap: var(--size-xsm); /*gap between the navigation items inside the book cover*/
+	inline-size: 100%; /*full width of the navigation inside the book cover*/
+	max-inline-size: 100%; /*maximum width of the navigation inside the book cover*/
+	background-color: var(--shelf); /*background color of the navigation inside the book cover*/
+	color: var(--black); /*text color of the navigation inside the book cover*/
+	border-block-start: 0.25rem solid var(--edge); /*top border of the navigation inside the book cover*/
+	border-block-end: 1.5rem solid var(--black); /*bottom border of the navigation inside the book cover*/
+	padding-inline: var(--size-xsm); /*horizontal padding of the navigation inside the book cover*/
 }
 
-.cover h2 {
-font-family: var(--font-display);
-font-size: var(--heading-size);
-font-weight: 700;
-line-height: 1.3;
-text-align: center;
-color: var(--black);
+.cover h2 { /*style for the heading inside the book cover*/
+	font-family: var(--font-display); /*font family of the heading inside the book cover*/
+	font-size: var(--heading-size); /*font size of the heading inside the book cover*/
+	font-weight: 700; /*font weight of the heading inside the book cover*/
+	line-height: 1.3; /*line height of the heading inside the book cover*/
+	color: var(--black); /*text color of the heading inside the book cover*/
+	display: flex; /*flexbox for the heading inside the book cover*/
+	justify-content: space-between; /*space between the heading and its span inside the book cover*/
+	align-items: center; /*align the heading and its span inside the book cover*/
+	gap: var(--size-xsm); /*gap between the heading and its span inside the book cover*/
+	padding-block: var(--size-xsm); /*vertical padding of the heading inside the book cover*/
+	border-block-end: 0.08rem solid var(--black); /*bottom border of the heading inside the book cover*/
 }
 
-.cover nav ul {
-display: flex;
-flex-direction: column;
-gap: var(--size-xsm);
+.cover h2 span { /*style for the span inside the heading inside the book cover*/
+	font-family: var(--font-body); /*font family of the span inside the heading inside the book cover*/
+	font-size: calc(var(--size-xsm) * 0.65); /*font size of the span inside the heading inside the book cover*/
+	font-weight: 400; /*font weight of the span inside the heading inside the book cover*/
 }
 
-.cover nav li a {
-display: block;
-padding-block: var(--size-md);
-padding-inline: var(--panel-padding);
-font-family: var(--font-display);
-font-size: var(--text-size);
-line-height: 1.5;
-text-decoration: none;
+.cover nav ul { /*style for the unordered list inside the navigation inside the book cover*/
+	display: flex; /*flexbox for the unordered list inside the navigation inside the book cover*/
+	flex-direction: column; /*arrange the list items in a column inside the navigation inside the book cover*/
+	gap: 0.3rem; /*gap between the list items inside the navigation inside the book cover*/
+	padding-inline: 0; /*horizontal padding of the unordered list inside the navigation inside the book cover*/
+	padding-block-start: var(--size-xsm); /*top padding of the unordered list inside the navigation inside the book cover*/
+}
+
+.cover nav li a { /*style for the links inside the navigation inside the book cover*/
+	position: relative; /*position relative for the links inside the navigation inside the book cover*/
+	display: flex; /*flexbox for the links inside the navigation inside the book cover*/
+	flex-direction: column; /*arrange the links in a column inside the navigation inside the book cover*/
+	justify-content: space-between; /*space between the links inside the navigation inside the book cover*/
+	gap: var(--size-xsm); /*gap between the links inside the navigation inside the book cover*/
+	padding-block: var(--size-xsm); /*vertical padding of the links inside the navigation inside the book cover*/
+	padding-inline: var(--size-xsm); /*horizontal padding of the links inside the navigation inside the book cover*/
+	font-family: var(--font-display); /*font family of the links inside the navigation inside the book cover*/
+	font-size: var(--text-size); /*font size of the links inside the navigation inside the book cover*/
+	line-height: 1.5; /*line height of the links inside the navigation inside the book cover*/
+	text-decoration: none; /*remove underline from the links inside the navigation inside the book cover*/
+	text-transform: uppercase; /*transform the text of the links inside the navigation inside the book cover to uppercase*/
+	border-inline-start: 0.65rem solid var(--black); /*left border of the links inside the navigation inside the book cover*/
+	border-inline-end: 0.25rem solid var(--edge); /*right border of the links inside the navigation inside the book cover*/
+	border-block-end: 0.25rem solid var(--edge); /*bottom border of the links inside the navigation inside the book cover*/
 }
 
 /* First article */
 
-.cover nav li:nth-child(1) a {
-background-color: var(--dark-red);
-color: var(--cream);
+.cover nav li:nth-child(1) a { /*style for the first link inside the navigation inside the book cover*/
+	background-color: var(--dark-red); /*background color of the first link inside the navigation inside the book cover*/
+	color: var(--cream); /*text color of the first link inside the navigation inside the book cover*/
 }
 
 /* Second article */
 
-.cover nav li:nth-child(2) a {
-background-color: var(--red);
-color: var(--cream);
+.cover nav li:nth-child(2) a { /*style for the second link inside the navigation inside the book cover*/
+	background-color: var(--red); /*background color of the second link inside the navigation inside the book cover*/
+	color: var(--cream); /*text color of the second link inside the navigation inside the book cover*/
 }
 
 /* Third article */
 
-.cover nav li:nth-child(3) a {
-background-color: var(--light-red);
-color: var(--ink);
+.cover nav li:nth-child(3) a { /*style for the third link inside the navigation inside the book cover*/
+	background-color: var(--light-red); /*background color of the third link inside the navigation inside the book cover*/
+	color: var(--ink); /*text color of the third link inside the navigation inside the book cover*/
+}
+
+/* GIF inside the books */
+
+.cover nav a img, /*style for the images inside the navigation inside the book cover*/
+.article-cover img { /*style for the images inside the article cover*/
+	position: absolute; /*position the images absolutely within their container*/
+	inset: 0; /*make the images cover the entire container*/
+	opacity: 0.42; /*set the opacity of the images*/
+	inline-size: 100%; /*set the width of the images to 100% of the container*/
+	block-size: 100%; /*set the height of the images to 100% of the container*/
+	object-fit: fill; /*make the images fill the container without preserving aspect ratio*/
+	mix-blend-mode: multiply; /*apply the multiply blend mode to the images*/
+	margin-block: 0; /*remove top and bottom margins*/
+	margin-inline: 0; /*remove left and right margins*/
+}
+
+.cover nav a span, /*style for the text inside the navigation inside the book cover*/
+.article-cover h1 { /*style for the heading inside the article cover*/
+	position: relative; /*position the text and heading relatively within their container*/
+	z-index: 1; /*ensure the text and heading appear above the images*/
+}
+
+/* Book details */
+
+.volume { /*style for the volume information inside the book details*/
+	font-family: var(--font-body); /*use the body font for the volume information*/
+	font-size: calc(var(--size-xsm) * 0.7); /*set the font size for the volume information*/
+	border-block-end: 0.08rem solid var(--cream); /*add a bottom border to the volume information*/
+	padding-block-end: 0.4rem; /*add bottom padding to the volume information*/
+}
+
+.book-title { /*style for the book title inside the book details*/
+	font-family: var(--font-display); /*use the display font for the book title*/
+	font-size: calc(var(--text-size) * 1.15); /*set the font size for the book title*/
+	font-weight: 700; /*set the font weight for the book title*/
+	line-height: 1.15; /*set the line height for the book title*/
+	text-transform: uppercase; /*transform the book title to uppercase*/
+}
+
+.book-bottom { /*style for the bottom section inside the book details*/
+	font-family: var(--font-body); /*use the body font for the bottom section inside the book details*/
+	font-size: calc(var(--size-xsm) * 0.7); /*set the font size for the bottom section inside the book details*/
+	border-block-start: 0.08rem solid var(--cream); /*add a top border to the bottom section inside the book details*/
+	padding-block-start: 0.5rem; /*add top padding to the bottom section inside the book details*/
 }
 
 /* Link interaction */
 
-.cover nav a:hover {
-text-decoration: underline;
+	/*style for the navigation links inside the book cover when hovered*/
+	text-decoration: underline;
 }
 
-.cover nav a:focus-visible {
-text-decoration: underline;
+/* Keyboard accessibility */
+
+a:focus-visible { /*style for links when focused via keyboard*/
+	outline-color: var(--black); /*set the outline color for links when focused via keyboard*/
+	outline-offset: 0.25em; /*set the outline offset for links when focused via keyboard*/
+	outline-style: solid; /*set the outline style for links when focused via keyboard*/
+	outline-width: 0.2rem; /*set the outline width for links when focused via keyboard*/
+}
+
+.cover nav a:focus-visible { /*style for the navigation links inside the book cover when focused via keyboard*/
+	outline-color: var(--black); /*set the outline color for the navigation links inside the book cover when focused via keyboard*/
+	text-decoration: underline; /*add underline to the navigation links inside the book cover when focused via keyboard*/
+}
+
+.article a:focus-visible, /*style for links inside the article when focused via keyboard*/
+body > footer a:focus-visible {  /*style for links inside the footer when focused via keyboard*/
+	outline-color: var(--cream); /*set the outline color for links inside the article and footer when focused via keyboard*/
+}
+
+/* Introduction */
+
+.introduction { /*style for the introduction section*/
+	display: flex; /*use flexbox for the introduction section*/
+	flex-direction: column; /*arrange the introduction section in a column*/
+	gap: var(--size-xsm); /*set the gap between elements in the introduction section*/
+	background-color: var(--cream); /*set the background color for the introduction section*/
+	color: var(--black); /*set the text color for the introduction section*/
+	padding-block: var(--panel-padding); /*set the vertical padding for the introduction section*/
+	padding-inline: var(--panel-padding); /*set the horizontal padding for the introduction section*/
+	border-inline: 0.25rem solid var(--edge); /*set the horizontal border for the introduction section*/
+	border-block-end: 0.9rem solid var(--black); /*set the bottom border for the introduction section*/
+}
+
+.introduction header p { /*style for the paragraph inside the introduction header*/
+	font-size: calc(var(--size-xsm) * 0.7); /*set the font size for the paragraph inside the introduction header*/
+	margin-block: 0; /*remove vertical margin for the paragraph inside the introduction header*/
+}
+
+.introduction h2 { /*style for the heading inside the introduction section*/
+	font-family: var(--font-display); /*set the font family for the heading inside the introduction section*/
+	font-size: var(--heading-size); /*set the font size for the heading inside the introduction section*/
+	line-height: 1.2; /*set the line height for the heading inside the introduction section*/
+	margin-block: 0.35rem 0; /*set the vertical margin for the heading inside the introduction section*/
+}
+
+.intro-copy { /*style for the introduction copy*/
+	max-inline-size: 48rem; /*set the maximum inline size for the introduction copy*/
+	font-size: var(--text-size); /*set the font size for the introduction copy*/
+	line-height: 1.6; /*set the line height for the introduction copy*/
+	margin-block: 0; /*remove vertical margin for the introduction copy*/
+}
+
+.intro-copy p {
+	margin-block: 0; /*remove vertical margin for the paragraph inside the introduction copy*/
+}
+
+/* Colophon */
+
+.colophon { /*style for the colophon section*/
+	display: flex; /*set the display for the colophon section*/
+	flex-direction: column; /*arrange the colophon section in a column*/
+	gap: var(--size-xsm); /*set the gap between elements in the colophon section*/
+	background-color: var(--cream); /*set the background color for the colophon section*/
+	color: var(--black); /*set the text color for the colophon section*/
+	padding-block: var(--panel-padding); /*set the vertical padding for the colophon section*/
+	padding-inline: var(--panel-padding); /*set the horizontal padding for the colophon section*/
+	border-inline: 0.25rem solid var(--edge); /*set the horizontal border for the colophon section*/
+	border-block-end: 0.9rem solid var(--black); /*set the bottom border for the colophon section*/
+	font-size: calc(var(--size-xsm) * 0.75); /*set the font size for the colophon section*/
+}
+
+.colophon h2 {
+	font-family: var(--font-display);
+	font-size: calc(var(--size-xsm) * 0.85);
+}
+
+/* Article pages */
+
+html.article, /*style for the HTML element with the article class*/
+.article body { /*style for the body element inside the article section*/
+	background-color: var(--dark-red); /*set the background color for the body element inside the article section*/
+}
+
+.article body { /*style for the body element inside the article section*/
+	min-block-size: 100vh; /*set the minimum block size for the body element inside the article section*/
+}
+
+.article a {
+	color: var(--cream);
+}
+
+.article-cover { /*style for the article cover section*/
+	position: relative; /*set the position for the article cover section*/
+	display: flex; /*set the display for the article cover section*/
+	align-items: center; /*align the items in the center for the article cover section*/
+	justify-content: center; /*justify the content in the center for the article cover section*/
+	min-block-size: 15rem; /*set the minimum block size for the article cover section*/
+	background-color: var(--dark-red); /*set the background color for the article cover section*/
+	padding-inline: var(--size-xsm); /*set the horizontal padding for the article cover section*/
+}
+
+.article-cover h1 { /*style for the heading inside the article cover section*/
+	font-family: var(--font-display); /*set the font family for the heading inside the article cover section*/
+	font-size: clamp(var(--size-md), 7vw, 5rem); /*set the font size for the heading inside the article cover section*/
+	text-align: center; /*align the text in the center for the heading inside the article cover section*/
+}
+
+.article article { /*style for the article element inside the article section*/
+	max-inline-size: 38rem; /*set the maximum inline size for the article element inside the article section*/
+	margin-inline: auto; /*center the article element horizontally inside the article section*/
+	padding-inline: var(--size-xsm); /*set the horizontal padding for the article element inside the article section*/
+	padding-block: var(--size-md); /*set the vertical padding for the article element inside the article section*/
+	line-height: 1.7; /*set the line height for the article element inside the article section*/
+}
+
+.article article section { /*style for the section element inside the article element inside the article section*/
+	margin-block-end: var(--size-xlg); /*set the bottom margin for the section element inside the article element inside the article section*/
+}
+
+
+.article article p { /*style for the paragraph element inside the article element inside the article section*/
+	margin-block: var(--size-xsm); /*set the vertical margin for the paragraph element inside the article element inside the article section*/
 }
 
 /* Bottom of the book cover */
 
-body > footer {
-display: flex;
-flex-direction: column;
-gap: var(--size-xsm);
-background-color: var(--black);
-color: var(--cream);
-padding-block: var(--size-md);
-padding-inline: var(--panel-padding);
-font-size: calc(var(--size-xsm) * 0.8);
-line-height: 1.6;
+body > footer { /*style for the footer element directly under the body element*/
+	display: flex; /*set the display for the footer element directly under the body element*/
+	flex-direction: column; /*set the flex direction for the footer element directly under the body element*/
+	gap: var(--size-xsm); /*set the gap between the flex items for the footer element directly under the body element*/
+	background-color: var(--black); /*set the background color for the footer element directly under the body element*/
+	color: var(--cream); /*set the text color for the footer element directly under the body element*/
+	padding-block: var(--size-md); /*set the vertical padding for the footer element directly under the body element*/
+	padding-inline: var(--panel-padding); /*set the horizontal padding for the footer element directly under the body element*/
+	font-size: calc(var(--size-xsm) * 0.8); /*set the font size for the footer element directly under the body element*/
+	line-height: 1.6;
 }
 
 /* Larger screens */
 
 @media (width > 900px) {
 
-body > header {
-flex-direction: row;
-justify-content: space-between;
-padding-inline: var(--size-lg);
+	body > header { /*style for the header element directly under the body element*/
+		flex-direction: row; /*set the flex direction for the header element directly under the body element*/
+		justify-content: space-between; /*set the justify content for the header element directly under the body element*/
+		padding-inline: var(--size-lg); /*set the horizontal padding for the header element directly under the body element*/
+	}
+
+	body > main { /*style for the main element directly under the body element*/
+		display: flex; /*set the display for the main element directly under the body element*/
+		flex-direction: column; /*set the flex direction for the main element directly under the body element*/
+		background-color: var(--black); /*set the background color for the main element directly under the body element*/
+		padding-inline: var(--size-md); /*set the horizontal padding for the main element directly under the body element*/
+		gap: var(--size-md); /*set the gap between the flex items for the main element directly under the body element*/
+	}
+
+	main .cover { /*style for the cover element within the main element*/
+		display: flex; /*set the display for the cover element within the main element*/
+		flex-direction: column; /*set the flex direction for the cover element within the main element*/
+		align-items: stretch; /*set the align items for the cover element within the main element*/
+		background-color: var(--black); /*set the background color for the cover element within the main element*/
+		gap: var(--size-md); /*set the gap between the flex items for the cover element within the main element*/
+	}
+
+	.cover h1 { /*style for the h1 element within the cover element*/
+		padding-block: 0.25rem; /*set the vertical padding for the h1 element within the cover element*/
+	}
+
+	.cover nav { /*style for the nav element within the cover element*/
+		max-inline-size: 100%; /*set the maximum inline size for the nav element within the cover element*/
+		padding-inline: var(--size-md); /*set the horizontal padding for the nav element within the cover element*/
+		border-block-end: var(--size-md) solid var(--black); /*set the bottom border for the nav element within the cover element*/
+		box-sizing: border-box; /*set the box-sizing for the nav element within the cover element*/
+	}
+
+	.cover nav ul { /*style for the ul element within the nav element within the cover element*/
+		flex-direction: row; /*set the flex direction for the ul element within the nav element within the cover element*/
+		align-items: end; /*set the align items for the ul element within the nav element within the cover element*/
+		gap: 0.4rem; /*set the gap between the flex items for the ul element within the nav element within the cover element*/
+		padding-block-start: var(--panel-padding); /*set the top padding for the ul element within the nav element within the cover element*/
+	}
+
+	.cover nav li { /*style for the li element within the nav element within the cover element*/
+		flex-grow: 1; /*set the flex grow for the li element within the nav element within the cover element*/
+		flex-basis: 0; /*set the flex basis for the li element within the nav element within the cover element*/
+	}
+
+	.cover nav li a { /*style for the a element within the li element within the nav element within the cover element*/
+		min-block-size: 23rem; /*set the minimum block size for the a element within the li element within the nav element within the cover element*/
+		padding-inline: var(--panel-padding); /*set the horizontal padding for the a element within the li element within the nav element within the cover element*/
+		padding-block: var(--panel-padding); /*set the vertical padding for the a element within the li element within the nav element within the cover element*/
+	}
+
+	.cover nav li:nth-child(2) a {
+		min-block-size: 23rem; /*set the minimum block size for the a element within the second li element within the nav element within the cover element*/
+	}
+
+	.cover nav li:nth-child(3) a {
+		min-block-size: 23rem; /*set the minimum block size for the a element within the third li element within the nav element within the cover element*/
+	}
+
+	.book-title { /*style for the book title element*/
+		font-size: clamp(1.2rem, 2.4vw, var(--size-md)); /*set the font size for the book title element*/
+	}
+
+	.cover nav a img, /*style for the img element within the a element within the li element within the nav element within the cover element*/
+	.article-cover img { /*style for the img element within the article cover element*/
+		opacity: 0.32; /*set the opacity for the img element within the a element within the li element within the nav element within the cover element and the img element within the article cover element*/
+	}
+
+	.introduction { /*style for the introduction element*/
+		flex-direction: row; /*set the flex direction for the introduction element*/
+		justify-content: start; /*set the justify content for the introduction element*/
+		align-items: start; /*set the align items for the introduction element*/
+		gap: var(--size-md); /*set the gap for the introduction element*/
+		padding-inline: var(--size-md); /*set the horizontal padding for the introduction element*/
+		padding-block: var(--size-md); /*set the vertical padding for the introduction element*/
+	}
+
+	.introduction header { /*style for the header element within the introduction element*/
+		flex-basis: 30%; /*set the flex basis for the header element within the introduction element*/
+	}
+
+	.intro-copy { /*style for the intro copy element*/
+		flex-grow: 1; /*set the flex grow for the intro copy element*/
+		flex-basis: 0; /*set the flex basis for the intro copy element*/
+	}
+
+	.colophon { /*style for the colophon element*/
+		flex-direction: row; /*set the flex direction for the colophon element*/
+		justify-content: space-between; /*set the justify content for the colophon element*/
+		padding-inline: var(--size-md); /*set the horizontal padding for the colophon element*/
+	}
+
+	body > footer { /*style for the footer element within the body element*/
+		flex-direction: row; /*set the flex direction for the footer element within the body element*/
+		justify-content: space-between; /*set the justify content for the footer element within the body element*/
+		padding-inline: var(--size-lg); /*set the horizontal padding for the footer element within the body element*/
+	}
 }
 
-body > main {
-padding-inline: var(--size-md);
+/* Accessibility - Contrast */
+
+/* Use original colours when increased contrast is not enabled */
+
+@media (prefers-contrast: no-preference) {
+
+	:root {
+		--red: #264D77;
+		--dark-red: #398354;
+		--light-red: #881414;
+		--cream: #FFF8E8;
+		--ink: #FFFFFF;
+		--black: #000000;
+		--orange: #311604;
+		--shelf: #D4C9B5;
+		--edge: #4B4741;
+	}
 }
 
-main .cover {
-gap: var(--size-xlg);
-padding-block: calc(var(--size-xlg) * 2);
-padding-inline: var(--size-lg);
+/* Accessibility - Reduced motion */
+
+/* Hide decorative animation by default */
+
+body > img, /*style for the img element within the body element*/
+.cover nav a img, /*style for the img element within the cover nav a element*/
+.article-cover img { /*style for the img element within the article cover element*/
+	visibility: hidden; /*hide the img element by default*/
 }
 
-.cover nav {
-max-inline-size: 45rem;
-}
+/* Show animation when reduced motion is not enabled */
 
-body > footer {
-flex-direction: row;
-justify-content: space-between;
-padding-inline: var(--size-lg);
-}
+@media (prefers-reduced-motion: no-preference) {
+
+	body > img, /*style for the img element within the body element*/
+	.cover nav a img, /*style for the img element within the cover nav a element*/
+	.article-cover img { /*style for the img element within the article cover element*/
+		visibility: visible; /*show the img element when reduced motion is not enabled*/
+	}
 }
