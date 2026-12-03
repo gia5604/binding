@@ -79,13 +79,6 @@ body>header {
 /* Main book cover */
 
 body>main {
-	display: flex;
-	/*flexbox so the main content can be arranged in a column*/
-	flex-direction: column;
-	/*arrange the main content in a column*/
-	background-color: var(--black);
-	/*background color of the main content*/
-	padding-inline: var(--size-xsm);
 	/*horizontal padding of the main content*/
 	display: flex;
 	/*flexbox so the main content can be arranged in a column*/
@@ -153,14 +146,6 @@ main .cover {
 	/*bottom border of the title panel*/
 }
 
-.title-panel p {
-	/*style for the paragraph inside the title panel*/
-	font-size: calc(var(--size-xsm) * 0.7);
-	/*font size of the paragraph inside the title panel*/
-	padding-block-start: 0.5rem;
-	/*top padding of the paragraph inside the title panel*/
-}
-
 /* Contents */
 
 .cover nav {
@@ -211,16 +196,6 @@ main .cover {
 	/*vertical padding of the heading inside the book cover*/
 	border-block-end: 0.08rem solid var(--black);
 	/*bottom border of the heading inside the book cover*/
-}
-
-.cover h2 span {
-	/*style for the span inside the heading inside the book cover*/
-	font-family: var(--font-body);
-	/*font family of the span inside the heading inside the book cover*/
-	font-size: calc(var(--size-xsm) * 0.65);
-	/*font size of the span inside the heading inside the book cover*/
-	font-weight: 400;
-	/*font weight of the span inside the heading inside the book cover*/
 }
 
 .cover nav ul {
@@ -398,9 +373,6 @@ a:focus-visible {
 }
 
 .cover nav a:focus-visible {
-	/*style for the navigation links inside the book cover when focused via keyboard*/
-	outline-color: var(--black);
-	/*set the outline color for the navigation links inside the book cover when focused via keyboard*/
 	text-decoration: underline;
 	/*add underline to the navigation links inside the book cover when focused via keyboard*/
 }
@@ -503,81 +475,6 @@ body>footer a:focus-visible {
 .colophon h2 {
 	font-family: var(--font-display);
 	font-size: calc(var(--size-xsm) * 0.85);
-}
-
-/* Article pages */
-
-html.article,
-/*style for the HTML element with the article class*/
-.article body {
-	/*style for the body element inside the article section*/
-	background-color: var(--dark-red);
-	/*set the background color for the body element inside the article section*/
-}
-
-.article body {
-	/*style for the body element inside the article section*/
-	min-block-size: 100vh;
-	/*set the minimum block size for the body element inside the article section*/
-}
-
-.article a {
-	color: var(--cream);
-}
-
-.article-cover {
-	/*style for the article cover section*/
-	position: relative;
-	/*set the position for the article cover section*/
-	display: flex;
-	/*set the display for the article cover section*/
-	align-items: center;
-	/*align the items in the center for the article cover section*/
-	justify-content: center;
-	/*justify the content in the center for the article cover section*/
-	min-block-size: 15rem;
-	/*set the minimum block size for the article cover section*/
-	background-color: var(--dark-red);
-	/*set the background color for the article cover section*/
-	padding-inline: var(--size-xsm);
-	/*set the horizontal padding for the article cover section*/
-}
-
-.article-cover h1 {
-	/*style for the heading inside the article cover section*/
-	font-family: var(--font-display);
-	/*set the font family for the heading inside the article cover section*/
-	font-size: clamp(var(--size-md), 7vw, 5rem);
-	/*set the font size for the heading inside the article cover section*/
-	text-align: center;
-	/*align the text in the center for the heading inside the article cover section*/
-}
-
-.article article {
-	/*style for the article element inside the article section*/
-	max-inline-size: 38rem;
-	/*set the maximum inline size for the article element inside the article section*/
-	margin-inline: auto;
-	/*center the article element horizontally inside the article section*/
-	padding-inline: var(--size-xsm);
-	/*set the horizontal padding for the article element inside the article section*/
-	padding-block: var(--size-md);
-	/*set the vertical padding for the article element inside the article section*/
-	line-height: 1.7;
-	/*set the line height for the article element inside the article section*/
-}
-
-.article article section {
-	/*style for the section element inside the article element inside the article section*/
-	margin-block-end: var(--size-xlg);
-	/*set the bottom margin for the section element inside the article element inside the article section*/
-}
-
-
-.article article p {
-	/*style for the paragraph element inside the article element inside the article section*/
-	margin-block: var(--size-xsm);
-	/*set the vertical margin for the paragraph element inside the article element inside the article section*/
 }
 
 /* Bottom of the book cover */

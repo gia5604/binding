@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Sans+Condensed:wght@700&family=Space+Grotesk:wght@700&family=Space+Mono&display=swap');
+
 :root {
 /* Colours */
 --green: #881414;
@@ -7,7 +9,7 @@
 
 /* Fonts */
 --font-body: 'Space Mono', monospace;
---font-display: 'Archivo Black', sans-serif;
+--font-display: 'IBM Plex Sans Condensed', sans-serif;
 
 /* Sizes */
 --size-xlg: 4rem;

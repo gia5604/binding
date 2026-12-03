@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
 :root {
 /* Colours */
 --green: #398354;
@@ -15,15 +17,15 @@
 --size-md: 2rem;
 --size-xsm: 1rem;
 
---title-size: clamp(var(--size-md), 10vw, 6rem);
---heading-size: calc(var(--size-xsm) * 1.5);
---text-size: var(--size-xsm);
---panel-padding: calc(var(--size-xsm) * 1.5);
---paragraph-space: var(--size-md);
+--title-size: clamp(var(--size-md), 10vw, 6rem); /* Responsive title size */
+--heading-size: calc(var(--size-xsm) * 1.5); /* Responsive heading size */
+--text-size: var(--size-xsm); /* Responsive text size */
+--panel-padding: calc(var(--size-xsm) * 1.5); /* Responsive panel padding */
+--paragraph-space: var(--size-md); /* Responsive paragraph space */
 }
 
-img {
-position: fixed;
+img { 
+position: fixed; /
 inset: 0;
 z-index: -1;
 opacity: 0.2;
